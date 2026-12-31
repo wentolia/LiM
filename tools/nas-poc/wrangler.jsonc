@@ -1,0 +1,14 @@
+// 試作用の Worker（決定 0005 の「試作で確かめること」）。本番の sabakan とは別に作り、確かめたら消す。
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "sabakan-nas-poc",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "PROBE", "class_name": "Probe" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Probe"] }],
+  // service_id は手順 3 で表示される値に書き換える
+  "vpc_services": [{ "binding": "NAS", "service_id": "<VPC_SERVICE_ID>", "remote": true }]
+  // シークレット：NAS_TOKEN（NAS の .env と同じ値）、POC_KEY（この Worker を開くときの合言葉）
+}

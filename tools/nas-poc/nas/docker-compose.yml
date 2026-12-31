@@ -1,0 +1,17 @@
+# 試作用：NAS の /srv/apps/sabakan-poc/ に置く。確かめたら docker compose down で止めて消す
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --protocol quic run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    restart: unless-stopped
+  probe:
+    image: node:22-alpine
+    command: node /app/probe.mjs
+    environment:
+      - NAS_TOKEN=${NAS_TOKEN}
+    volumes:
+      - ./probe.mjs:/app/probe.mjs:ro
+    restart: unless-stopped
+    # ports は書かない（ホストには開けず、cloudflared からだけ届く）
