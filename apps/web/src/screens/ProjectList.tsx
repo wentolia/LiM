@@ -37,8 +37,8 @@ export function ProjectList({ me, projects, onOpen, onCreate }: Props) {
         <span className="text">プロジェクト</span>
         <span className="text">{projects.length} 件</span>
         {me.driveConnected && (
-          <a className="text" href={loginUrl(true)} title="ページが読めなくなったときに、Google ドライブへの接続をやり直します">
-            ドライブを接続し直す
+          <a className="text" href={loginUrl(true)}>
+            ページが読めないときは：ドライブを接続し直す
           </a>
         )}
         {me.driveConnected ? (

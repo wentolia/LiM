@@ -220,9 +220,15 @@ function Root() {
         </AssetsContext.Provider>
       ) : (
         <div className="empty">
-          {loadError ? `読み込めませんでした：${loadError.text}` : "読み込み中…"}
+          {!loadError
+            ? "読み込み中…"
+            : loadError.drive && project.role === "owner"
+              ? "読み込めませんでした：ドライブへの接続が切れています。"
+              : `読み込めませんでした：${loadError.text}`}
           {loadError?.drive && project.role === "owner" && (
             <p>
+              下のリンクを押し、Google の画面で {me.email} を選んで、ドライブへのアクセスを許可してください。
+              <br />
               <a href={loginUrl(true)}>ドライブを接続し直す</a>
             </p>
           )}
