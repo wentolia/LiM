@@ -36,6 +36,11 @@ export function ProjectList({ me, projects, onOpen, onCreate }: Props) {
       <div className="toolbar">
         <span className="text">プロジェクト</span>
         <span className="text">{projects.length} 件</span>
+        {me.driveConnected && (
+          <a className="text" href={loginUrl(true)} title="ページが読めなくなったときに、Google ドライブへの接続をやり直します">
+            ドライブを接続し直す
+          </a>
+        )}
         {me.driveConnected ? (
           <form className="create right" onSubmit={submit}>
             <input value={name} onChange={(e) => setName(e.target.value)} placeholder="新しいプロジェクト名" aria-label="新しいプロジェクト名" />

@@ -38,7 +38,8 @@ function Root() {
   const [route, go] = useRoute();
   const [saving, setSaving] = useState<SaveState>("saved");
   const [open, setOpen] = useState<{ id: string; ws: Workspace; store: ApiStore; assets: Assets; collab: CollabConfig } | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  // drive：管理者のドライブ接続の問題（409）。管理者には接続し直す入り口を出す
+  const [loadError, setLoadError] = useState<{ text: string; drive: boolean } | null>(null);
   // ヘッダーのページ数を最新に保つため、開いている箱の変更を購読する
   useWorkspace(state.kind === "local" ? state.ws : (open?.ws ?? null));
 
@@ -81,7 +82,7 @@ function Root() {
           assets: { resolve: (src) => store.assetUrl(src), upload: (f) => store.upload(f, f.name) },
           collab: { projectId: route.project!, user: state.kind === "server" ? { name: state.me.name, email: state.me.email } : { name: "", email: "" } },
         }),
-      (e) => !cancelled && setLoadError(message(e)),
+      (e) => !cancelled && setLoadError({ text: message(e), drive: e instanceof ApiError && e.status === 409 }),
     );
     return () => {
       cancelled = true;
@@ -218,7 +219,14 @@ function Root() {
           </ImageContext.Provider>
         </AssetsContext.Provider>
       ) : (
-        <div className="empty">{loadError ? `読み込めませんでした：${loadError}` : "読み込み中…"}</div>
+        <div className="empty">
+          {loadError ? `読み込めませんでした：${loadError.text}` : "読み込み中…"}
+          {loadError?.drive && project.role === "owner" && (
+            <p>
+              <a href={loginUrl(true)}>ドライブを接続し直す</a>
+            </p>
+          )}
+        </div>
       )}
     </div>
   );
