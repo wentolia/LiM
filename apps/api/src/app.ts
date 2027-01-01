@@ -2,7 +2,7 @@ import { ConflictError, DriveStore, pathOf, projectReadme, type Store, type Stor
 import { decodeIdToken, DRIVE_SCOPE, type Google } from "./google";
 import type { Project, Repo, Role, User } from "./repo";
 
-/* SABAKAN の API。メンバーは Google で本人確認だけ行い、
+/* Iori の API。メンバーは Google で本人確認だけ行い、
  * ページの読み書きはサーバーがプロジェクト管理者のドライブに対して代わりに行う。 */
 
 export interface Deps {
@@ -34,6 +34,7 @@ export const defaultOpenDrive = (token: string, root: string | { id: string }): 
   return new DriveStore(async () => token, root, undefined, undefined, cache);
 };
 
+// ドライブ上のフォルダ名は旧名のまま（名前で探すので、変えると既存のデータが見えなくなる）
 const ROOT_FOLDER = "SABAKAN";
 /** まとめ読みの 1 回あたりの件数（Workers 無料プランの外部通信 50 回/リクエスト に収める） */
 const BULK_MAX = 40;

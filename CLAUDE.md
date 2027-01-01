@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-SABAKAN（旧称 LiM）で作業する Claude 向けの決まり。概要・開発コマンド・設定は [README.md](README.md) を参照。設計の決定とその理由は [docs/decisions/](docs/decisions/) にある（まず [0001](docs/decisions/0001-設計思想とデータの決まり.md)・[0003](docs/decisions/0003-データ構造の簡素化.md)・[0004](docs/decisions/0004-idとREADMEと書き出し.md) を読む）。README と食い違うときは、CLAUDE.md と決定記録が正。
+Iori（旧称 SABAKAN、LiM）で作業する Claude 向けの決まり。概要・開発コマンド・設定は [README.md](README.md) を参照。設計の決定とその理由は [docs/decisions/](docs/decisions/) にある（まず [0001](docs/decisions/0001-設計思想とデータの決まり.md)・[0003](docs/decisions/0003-データ構造の簡素化.md)・[0004](docs/decisions/0004-idとREADMEと書き出し.md) を読む）。README と食い違うときは、CLAUDE.md と決定記録が正。
 
 ## 3 つの「1 か所」
 

@@ -22,7 +22,7 @@ export type DriveRoot = string | { id: string };
 /**
  * Google ドライブ上のフォルダをワークスペースとする Store 実装。
  * パス "pages/x.md" はルート直下のフォルダ pages/ 内のファイル x.md に対応する。
- * スコープは drive.file なので、SABAKAN が作ったファイルだけが見える。
+ * スコープは drive.file なので、アプリが作ったファイルだけが見える。
  * ブラウザでも Cloudflare Workers でも動く（fetch / Blob / FormData のみ使用）。
  */
 export class DriveStore implements Store {

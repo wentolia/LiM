@@ -26,7 +26,7 @@ export function Header({ place, project, save, pageCount, user, onLogin, onLogou
   return (
     <header className="header">
       <button type="button" className="brand" onClick={onHome}>
-        SABAKAN
+        Iori
       </button>
       {project && (
         <>
